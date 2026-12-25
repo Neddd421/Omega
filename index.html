@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="OMEGA CIVILIZATION-MAX — личная интеллектуальная и исследовательская система.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>OMEGA — Civilization Max</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Ω</div>
+        <div><b>PROJECT OMEGA</b><small>CIVILIZATION-MAX</small></div>
+      </div>
+      <div class="system-status"><span class="pulse"></span> LOCAL SYSTEM ONLINE</div>
+      <nav id="navigation" aria-label="Основная навигация">
+        <button class="nav-item active" data-page="overview"><span>◈</span> Command Center</button>
+        <div class="nav-label">INTELLIGENCE</div>
+        <button class="nav-item" data-page="human"><span>⌁</span> Human Intelligence</button>
+        <button class="nav-item" data-page="academy"><span>▤</span> Academy</button>
+        <button class="nav-item" data-page="metrics"><span>▥</span> Metrics & Benchmarks</button>
+        <div class="nav-label">RESEARCH</div>
+        <button class="nav-item" data-page="research"><span>⌬</span> Research Lab</button>
+        <button class="nav-item" data-page="agents"><span>◉</span> AI Agents</button>
+        <button class="nav-item" data-page="knowledge"><span>⌘</span> Knowledge System</button>
+        <div class="nav-label">MANAGEMENT</div>
+        <button class="nav-item" data-page="roadmap"><span>⟡</span> Civilization Roadmap</button>
+        <button class="nav-item" data-page="tasks"><span>☷</span> Daily Operations</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> System Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><span class="tiny-dot"></span><div><b>Offline-first mode</b><small>Данные хранятся на устройстве</small></div></div>
+        <small class="version">OMEGA v0.1.0 · FOUNDATION BUILD</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+        <div class="crumb"><span>OMEGA</span><i>/</i><b id="pageTitle">Command Center</b></div>
+        <div class="top-actions">
+          <span class="date" id="today"></span>
+          <button class="icon-btn" id="quickAdd" title="Быстро добавить задачу">＋</button>
+          <div class="avatar">Ω</div>
+        </div>
+      </header>
+      <div class="content" id="content"></div>
+      <footer>PROJECT OMEGA <span>•</span> HUMAN + AI + SCIENCE <span>•</span> BUILD YOUR FRONTIER</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" id="modal"></section>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+    }
+  </script>
+</body>
+</html>
